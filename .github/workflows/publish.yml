@@ -1,0 +1,49 @@
+name: Publish vBook extension
+on:
+  workflow_dispatch:
+    inputs:
+      origin:
+        description: 'Production HTTPS origin (no trailing path)'
+        required: true
+        type: string
+      version:
+        description: 'New integer version (higher than current registry)'
+        required: true
+        type: number
+permissions:
+  contents: write
+concurrency:
+  group: publish-vbook-main
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test and build
+        env:
+          ORIGIN: ${{ inputs.origin }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          node tests/test.js
+          python - <<'PY'
+          import json, os
+          old = json.load(open('plugin.json'))['data'][0]['version']
+          if int(os.environ['VERSION']) <= old:
+              raise SystemExit('Version must increase')
+          PY
+          python build.py --origin "$ORIGIN" --repo "$GITHUB_REPOSITORY" --version "$VERSION"
+      - name: Publish artifacts
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add plugin.json quixi/plugin.json quixi/plugin.zip
+          git commit -m 'Publish vBook extension'
+          git push origin HEAD:main

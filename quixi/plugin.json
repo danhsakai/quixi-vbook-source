@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "name": "Quixi Reader",
+    "author": "Quixi",
+    "version": 1,
+    "source": "https://thank-louisiana-textile-knife.trycloudflare.com",
+    "regexp": "(https?://)?thank\\-louisiana\\-textile\\-knife\\.trycloudflare\\.com/truyen/[^/?#]+(?:[/?#].*)?",
+    "description": "Đọc truyện Quixi qua API chính thức",
+    "locale": "vi",
+    "type": "novel"
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  },
+  "config": {
+    "thread_num": 1,
+    "delay": 1000
+  }
+}

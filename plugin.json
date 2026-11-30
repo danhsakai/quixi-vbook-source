@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "author": "Quixi",
+    "description": "Quixi vBook Extensions"
+  },
+  "data": [
+    {
+      "name": "Quixi Reader",
+      "author": "Quixi",
+      "version": 1,
+      "source": "https://thank-louisiana-textile-knife.trycloudflare.com",
+      "description": "Đọc truyện Quixi qua API chính thức",
+      "locale": "vi",
+      "type": "novel",
+      "path": "https://raw.githubusercontent.com/danhsakai/quixi-vbook/main/quixi/plugin.zip"
+    }
+  ]
+}
