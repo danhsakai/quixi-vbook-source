@@ -2,7 +2,7 @@
   "metadata": {
     "name": "Quixi Reader",
     "author": "Quixi",
-    "version": 1,
+    "version": 3,
     "source": "https://thank-louisiana-textile-knife.trycloudflare.com",
     "regexp": "(https?://)?thank\\-louisiana\\-textile\\-knife\\.trycloudflare\\.com/truyen/[^/?#]+(?:[/?#].*)?",
     "description": "Đọc truyện Quixi qua API chính thức",

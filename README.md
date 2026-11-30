@@ -25,7 +25,7 @@ git push -u origin main
 
 Nếu repo đã có commit (README, license...), clone trước và chép bộ mã nguồn vào repo clone thay vì dùng `git init`. Link nhập kho nguồn vBook:
 
-`https://raw.githubusercontent.com/danhsakai/quixi-vbook/main/plugin.json`
+`https://raw.githubusercontent.com/danhsakai/quixi-vbook-source/main/plugin.json`
 
 Chỉ hoạt động sau khi repo public và file được push. Trong vBook vào mục Extension/tiện ích mở rộng, thêm nguồn kho bằng URL registry, cài Quixi Reader. Tùy phiên bản app có thể nhập trực tiếp ZIP hoặc dùng developer server. Giữ nguyên tên, author, source, đường dẫn registry và ZIP; thay đổi tên miền có thể ảnh hưởng nhận diện nguồn/sách đã lưu.
 
